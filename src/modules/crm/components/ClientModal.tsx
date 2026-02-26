@@ -126,16 +126,16 @@ export function ClientModal({ isOpen, onClose, onSuccess, client }: ClientModalP
     };
 
     const handleSendReport = (inspection: any) => {
-        // ✅ PHASE 4: Using centralized WhatsApp logic
+        // ✅ SECURE: Use public_token for sharing via WhatsApp
         const whatsappUrl = formatInspectionMessage({
             clientName: client?.name || formData.name,
             clientPhone: client?.phone || formData.phone || '',
-            inspectionId: inspection.id,
+            inspectionId: inspection.public_token || inspection.id,
             itemType: inspection.items?.item_type,
             companyName: company?.name
         });
 
-        window.open(whatsappUrl, '_blank');
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     };
 
     return (

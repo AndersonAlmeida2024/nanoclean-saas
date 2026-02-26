@@ -10,7 +10,7 @@
 interface InspectionMessageParams {
     clientName: string;
     clientPhone: string;
-    inspectionId: string;
+    inspectionId: string; // This should be the public_token for security
     itemType?: string; // ✅ Adicionado para o link amigável
     companyName: string | null | undefined;
 }
