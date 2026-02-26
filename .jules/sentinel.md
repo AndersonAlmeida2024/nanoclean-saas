@@ -1,0 +1,4 @@
+## 2026-02-26 - [Search Path Hijacking & Secure Public RPCs]
+**Vulnerability:** SECURITY DEFINER functions in PostgreSQL/Supabase were missing explicit `search_path` settings, making them vulnerable to hijacking if an attacker creates a malicious object in a different schema. Also, public data access was relying on direct table SELECTs (IDOR risk).
+**Learning:** In multi-tenant Supabase apps, direct table access for anonymous users is dangerous. Even with RLS, using UUIDs as primary keys doesn't prevent data scraping if the policy is too broad.
+**Prevention:** Always use `SET search_path = public` on `SECURITY DEFINER` functions. Use the RPC pattern for public sharing: a dedicated function that validates a secret `public_token` and returns a limited JSON object, while revoking direct table access.

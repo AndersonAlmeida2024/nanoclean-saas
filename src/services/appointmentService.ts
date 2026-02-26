@@ -14,6 +14,7 @@ export type Appointment = Database['public']['Tables']['appointments']['Row'] & 
     } | null;
     service_inspections?: {
         id: string;
+        public_token?: string;
     }[];
 };
 
@@ -34,7 +35,8 @@ const APPOINTMENT_SELECT = `
         phone
     ),
     service_inspections (
-        id
+        id,
+        public_token
     )
 `;
 

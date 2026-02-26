@@ -113,13 +113,14 @@ export function SchedulePage() {
     const handleSendReport = async (appointment: any) => {
         const inspection = await inspectionService.getByAppointment(appointment.id);
         if (inspection) {
+            // ✅ SECURE: Use public_token instead of internal id for WhatsApp sharing
             const whatsappUrl = formatInspectionMessage({
                 clientName: appointment.clients?.name || 'Cliente',
                 clientPhone: appointment.clients?.phone || '',
-                inspectionId: inspection.id,
+                inspectionId: inspection.public_token || inspection.id,
                 companyName: company?.name
             });
-            window.open(whatsappUrl, '_blank');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         } else {
             toast.error('Nenhuma inspeção encontrada.');
         }
