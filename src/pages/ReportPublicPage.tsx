@@ -14,34 +14,45 @@ import {
 import { supabase } from '../lib/supabase';
 import { format } from 'date-fns';
 
+interface PublicReport {
+    id: string;
+    created_at: string;
+    items: {
+        item_type: string;
+        issues: string[];
+    };
+    photos_before: string[];
+    photos_after: string[];
+    customer_signature: string | null;
+    appointments: {
+        service_type: string;
+        scheduled_date: string;
+        scheduled_time: string;
+        clients: {
+            name: string;
+        };
+    };
+}
+
 export function ReportPublicPage() {
     const { id } = useParams();
     const [loading, setLoading] = useState(true);
-    const [report, setReport] = useState<any>(null);
+    const [report, setReport] = useState<PublicReport | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         async function fetchReport() {
             try {
+                // Hardening: Usando RPC em vez de select direto para evitar Mass Listing Leaks
+                // A RPC 'get_public_inspection' valida permissões e retorna apenas dados seguros.
                 const { data, error } = await supabase
-                    .from('service_inspections')
-                    .select(`
-                        *,
-                        appointments (
-                            service_type,
-                            scheduled_date,
-                            scheduled_time,
-                            clients (name)
-                        )
-                    `)
-                    .eq('id', id)
-                    .single();
+                    .rpc('get_public_inspection', { p_id: id });
 
-                if (error) throw error;
+                if (error) throw (error as Error);
                 if (!data) throw new Error('Laudo não encontrado.');
 
-                setReport(data);
-            } catch (err: any) {
+                setReport(data as PublicReport);
+            } catch (err) {
                 console.error('Error fetching report:', err);
                 setError('Este laudo não foi encontrado ou está inacessível.');
             } finally {
