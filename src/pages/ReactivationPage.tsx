@@ -58,7 +58,7 @@ export function ReactivationPage() {
         const message = `Olá ${client.name.split(' ')[0]}, faz algum tempo que não cuidamos do seu espaço! A recomendação técnica é realizar a limpeza a cada 6 meses para evitar ácaros e sujeira profunda. Vamos agendar sua manutenção?`;
 
         const url = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener,noreferrer');
 
         // Marcar como contatado na sessão
         const newContacted = [...new Set([...contactedIds, client.id])];
