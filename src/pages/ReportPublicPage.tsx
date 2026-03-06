@@ -23,24 +23,24 @@ export function ReportPublicPage() {
     useEffect(() => {
         async function fetchReport() {
             try {
+                // Hardening: Usando RPC em vez de select direto para evitar Mass Listing Leaks
+                // e garantir que apenas os campos necessários sejam expostos.
                 const { data, error } = await supabase
-                    .from('service_inspections')
-                    .select(`
-                        *,
-                        appointments (
-                            service_type,
-                            scheduled_date,
-                            scheduled_time,
-                            clients (name)
-                        )
-                    `)
-                    .eq('id', id)
-                    .single();
+                    .rpc('get_public_inspection', { p_inspection_id: id });
 
                 if (error) throw error;
                 if (!data) throw new Error('Laudo não encontrado.');
 
-                setReport(data);
+                // Mapear retorno do RPC para o formato esperado pelo componente
+                setReport({
+                    ...data,
+                    appointments: {
+                        service_type: data.service_type,
+                        scheduled_date: data.scheduled_date,
+                        scheduled_time: data.scheduled_time,
+                        clients: { name: data.client_name }
+                    }
+                });
             } catch (err: any) {
                 console.error('Error fetching report:', err);
                 setError('Este laudo não foi encontrado ou está inacessível.');
