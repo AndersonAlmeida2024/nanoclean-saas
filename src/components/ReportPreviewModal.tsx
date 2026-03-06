@@ -108,7 +108,7 @@ export function ReportPreviewModal({ isOpen, onClose, report }: ReportPreviewMod
                     <button
                         onClick={() => {
                             const reportLink = `${window.location.origin}/share/report/${report.id}`;
-                            window.open(reportLink, '_blank');
+                            window.open(reportLink, '_blank', 'noopener,noreferrer');
                         }}
                         className="bg-white/5 hover:bg-white/10 text-white px-6 py-3 rounded-xl font-bold transition-all border border-white/10 flex items-center gap-2"
                     >
