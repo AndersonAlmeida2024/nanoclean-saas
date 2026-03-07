@@ -31,6 +31,6 @@ Sou o técnico da *${companyName}*. Realizei o laudo de inspeção para o seu se
 Obrigado por escolher a ${companyName}! Garantimos o melhor cuidado para o seu lar. 🧼✨`;
 
         const encodedMessage = encodeURIComponent(message);
-        window.open(`https://wa.me/55${phone}?text=${encodedMessage}`, '_blank');
+        window.open(`https://wa.me/55${phone}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
     }
 };
