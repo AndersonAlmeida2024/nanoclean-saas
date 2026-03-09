@@ -46,7 +46,7 @@ export function TechnicianPage() {
 
     const handleWhatsApp = (tech: Technician) => {
         const message = `Olá ${tech.name}, aqui é o ${user?.user_metadata?.name || 'Administrador'}. Seguem os detalhes do próximo serviço.`;
-        window.open(`https://wa.me/55${tech.phone}?text=${encodeURIComponent(message)}`, '_blank');
+        window.open(`https://wa.me/55${tech.phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     };
 
     const handleDelete = async (id: string) => {
