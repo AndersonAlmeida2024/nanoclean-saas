@@ -38,3 +38,13 @@ export function generateGoogleCalendarLink(params: CalendarEventParams): string 
 
     return url.toString();
 }
+
+/**
+ * Backward compatibility object
+ */
+export const calendarUtils = {
+    generateGoogleUrl: generateGoogleCalendarLink,
+    downloadIcs: (params: CalendarEventParams) => {
+        console.warn('downloadIcs is not fully implemented yet', params);
+    }
+};
