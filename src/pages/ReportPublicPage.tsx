@@ -15,7 +15,7 @@ import { supabase } from '../lib/supabase';
 import { format } from 'date-fns';
 
 export function ReportPublicPage() {
-    const { id } = useParams();
+    const { token } = useParams();
     const [loading, setLoading] = useState(true);
     const [report, setReport] = useState<any>(null);
     const [error, setError] = useState<string | null>(null);
@@ -24,18 +24,7 @@ export function ReportPublicPage() {
         async function fetchReport() {
             try {
                 const { data, error } = await supabase
-                    .from('service_inspections')
-                    .select(`
-                        *,
-                        appointments (
-                            service_type,
-                            scheduled_date,
-                            scheduled_time,
-                            clients (name)
-                        )
-                    `)
-                    .eq('id', id)
-                    .single();
+                    .rpc('get_public_inspection', { p_token: token });
 
                 if (error) throw error;
                 if (!data) throw new Error('Laudo não encontrado.');
@@ -49,8 +38,8 @@ export function ReportPublicPage() {
             }
         }
 
-        if (id) fetchReport();
-    }, [id]);
+        if (token) fetchReport();
+    }, [token]);
 
     const handlePrint = () => window.print();
 

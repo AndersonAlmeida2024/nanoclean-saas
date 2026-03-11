@@ -10,7 +10,7 @@
 interface InspectionMessageParams {
     clientName: string;
     clientPhone: string;
-    inspectionId: string;
+    publicToken: string;
     itemType?: string; // ✅ Adicionado para o link amigável
     companyName: string | null | undefined;
 }
@@ -37,16 +37,16 @@ function slugify(text: string): string {
  * @returns Formatted WhatsApp URL
  */
 export function formatInspectionMessage(params: InspectionMessageParams): string {
-    const { clientName, clientPhone, inspectionId, companyName, itemType } = params;
+    const { clientName, clientPhone, publicToken, companyName, itemType } = params;
 
     // ✅ Clean protocol selection based on environment
     const protocol = window.location.hostname === 'localhost' ? 'http://' : 'https://';
 
-    // ✅ Novo padrão amigável: /laudo/nome-cliente/tipo-item/id
+    // ✅ Novo padrão amigável: /laudo/nome-cliente/tipo-item/token
     const clientSlug = slugify(clientName || 'cliente');
     const itemSlug = slugify(itemType || 'inspecao');
 
-    const reportLink = `${protocol}${window.location.host}/laudo/${clientSlug}/${itemSlug}/${inspectionId}`;
+    const reportLink = `${protocol}${window.location.host}/laudo/${clientSlug}/${itemSlug}/${publicToken}`;
 
     // ✅ Company name with safe fallback
     const coName = companyName || 'nossa empresa';
@@ -83,10 +83,10 @@ export function formatReminderMessage(params: { clientName: string; clientPhone:
 /**
  * Get clean report link for sharing
  * 
- * @param inspectionId - Inspection ID
+ * @param publicToken - Appointment public token
  * @returns Clean report URL
  */
-export function getReportLink(inspectionId: string): string {
+export function getReportLink(publicToken: string): string {
     const protocol = window.location.hostname === 'localhost' ? 'http://' : 'https://';
-    return `${protocol}${window.location.host}/share/report/${inspectionId}`;
+    return `${protocol}${window.location.host}/share/report/${publicToken}`;
 }
