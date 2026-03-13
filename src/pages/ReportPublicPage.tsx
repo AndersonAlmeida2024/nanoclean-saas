@@ -23,19 +23,10 @@ export function ReportPublicPage() {
     useEffect(() => {
         async function fetchReport() {
             try {
+                // ✅ SECURITY: Use RPC to fetch public report data
+                // This prevents IDOR and mass listing by restricting access to a controlled function
                 const { data, error } = await supabase
-                    .from('service_inspections')
-                    .select(`
-                        *,
-                        appointments (
-                            service_type,
-                            scheduled_date,
-                            scheduled_time,
-                            clients (name)
-                        )
-                    `)
-                    .eq('id', id)
-                    .single();
+                    .rpc('get_public_inspection', { p_inspection_id: id });
 
                 if (error) throw error;
                 if (!data) throw new Error('Laudo não encontrado.');
@@ -86,8 +77,8 @@ export function ReportPublicPage() {
             <div className="max-w-xl mx-auto px-6 space-y-8 print:space-y-4">
                 {/* Intro */}
                 <div className="border-l-4 border-cyan-500 pl-4 py-2">
-                    <h2 className="text-2xl font-black tracking-tight">{report.appointments?.service_type || 'Limpeza Especializada'}</h2>
-                    <p className="text-gray-500 font-medium">Prezado(a) {report.appointments?.clients?.name}, confira abaixo os detalhes da higienização realizada.</p>
+                    <h2 className="text-2xl font-black tracking-tight">{report.appointment?.service_type || 'Limpeza Especializada'}</h2>
+                    <p className="text-gray-500 font-medium">Prezado(a) {report.appointment?.client_name}, confira abaixo os detalhes da higienização realizada.</p>
                 </div>
 
                 {/* Info Grid */}
@@ -97,7 +88,7 @@ export function ReportPublicPage() {
                             <Calendar size={14} />
                             <span className="text-[10px] font-black uppercase">Data</span>
                         </div>
-                        <p className="text-sm font-bold">{format(new Date(report.created_at), "dd/MM/yyyy")}</p>
+                        <p className="text-sm font-bold">{report.created_at ? format(new Date(report.created_at), "dd/MM/yyyy") : '-'}</p>
                     </div>
                     <div className="bg-gray-50 p-4 rounded-2xl">
                         <div className="flex items-center gap-2 text-gray-400 mb-1">
@@ -159,7 +150,7 @@ export function ReportPublicPage() {
                             <img src={report.customer_signature} alt="Assinatura" className="max-h-32 grayscale brightness-75" />
                         </div>
                     )}
-                    <p className="text-xs text-gray-500 mt-4 font-medium italic">Assinado digitalmente via NanoClean Platform</p>
+                    <p className="text-xs text-gray-500 mt-4 font-medium italic">Assinado digitalmente por intermédio da *{report.appointment?.company_name}* via NanoClean Platform</p>
                 </div>
 
                 {/* Footer Action */}
@@ -171,7 +162,7 @@ export function ReportPublicPage() {
                         <Download size={18} /> BAIXAR RELATÓRIO PDF
                     </button>
                     <p className="text-gray-400 text-[10px] mt-6 font-bold uppercase tracking-widest">
-                        A NanoClean agradece a confiança! 💙
+                        A {report.appointment?.company_name || 'NanoClean'} agradece a confiança! 💙
                     </p>
                 </div>
             </div>
