@@ -68,13 +68,13 @@ export function TechnicianPortalPage() {
 
     const handleWaze = (location: string) => {
         const encoded = encodeURIComponent(location);
-        window.open(`https://waze.com/ul?q=${encoded}&navigate=yes`, '_blank');
+        window.open(`https://waze.com/ul?q=${encoded}&navigate=yes`, '_blank', 'noopener,noreferrer');
     };
 
     const handleWhatsApp = (phone: string, name: string) => {
         const cleanPhone = phone.replace(/\D/g, '');
         const message = encodeURIComponent(`Olá ${name}, sou o técnico da NanoClean. Estarei chegando em breve para o seu atendimento!`);
-        window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+        window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank', 'noopener,noreferrer');
     };
 
     if (isLoading && appointments.length === 0) {

@@ -135,7 +135,7 @@ export function ClientModal({ isOpen, onClose, onSuccess, client }: ClientModalP
             companyName: company?.name
         });
 
-        window.open(whatsappUrl, '_blank');
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     };
 
     return (
